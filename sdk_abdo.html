@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <meta name="description"
+        content="Portfolio professionnel de Sadiki Abderrahmane, développeur fullstack et passionné d'IA">
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js">
+
+    </script>
+    <script type="text/javascript">
+        (function () {
+            emailjs.init({
+                publicKey: "pQej2nKKh2Luc01Ob",
+            });
+        })();
+    </script>
+    <script src="script.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <title>Abderrahmane Sadiki | Portfolio</title>
+    <!-- TailwindCSS via jsdelivr -->
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <!-- Font Awesome via jsdelivr -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/css/all.min.css">
+    <!-- Animate.css pour des animations plus attrayantes -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/animate.css@4.1.1/animate.min.css">
+    
+</head>
+
+<body class="antialiased">
+    <!-- Header / Nav -->
+    <header class="fixed top-0 z-40 w-full shadow-md transition-all duration-300"
+        style="background-color: var(--nav-bg); border-bottom: 1px solid var(--border-color);">
+        <div class="max-w-6xl mx-auto px-4 md:px-8 flex justify-between items-center h-16">
+            <div class="flex items-center space-x-2">
+                <span class="text-2xl font-extrabold yellow tracking-tight">SADIKI</span>
+                <span class="font-bold hidden sm:inline" style="color: var(--text-primary);">ABDERRAHMANE</span>
+            </div>
+            <nav class="hidden md:flex items-center space-x-6">
+                <a href="#home" class="nav-link" data-key="home" style="color: var(--text-primary);">Accueil</a>
+                <a href="#about" class="nav-link" data-key="about" style="color: var(--text-primary);">À propos</a>
+                <a href="#skills" class="nav-link" data-key="skills" style="color: var(--text-primary);">Compétences</a>
+                <a href="#education" class="nav-link" data-key="education"
+                    style="color: var(--text-primary);">Formation</a>
+                <a href="#services" class="nav-link" data-key="services"
+                    style="color: var(--text-primary);">Services</a>
+                <a href="#projects" class="nav-link" data-key="projects" style="color: var(--text-primary);">Projets</a>
+                <a href="#contact" class="nav-link" data-key="contact" style="color: var(--text-primary);">Contact</a>
+            </nav>
+            <div class="flex items-center">
+                <div id="langSelector" class="lang-selector">
+                    <button class="lang-selector-button">
+                        <i class="fas fa-globe"></i>
+                        <span id="currentLang">FR</span>
+                    </button>
+                </div>
+                <button id="themeToggle" class="ml-3 text-xl focus:outline-none transition hover:text-yellow-400"
+                    title="Basculer entre mode clair et sombre">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button id="navToggle" class="md:hidden ml-4 text-2xl focus:outline-none"
+                    style="color: var(--text-primary);">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+        <!-- Mobile Nav -->
+        <div id="mobileMenu" class="md:hidden hidden border-t"
+            style="background-color: var(--nav-bg); border-color: var(--border-color);">
+            <nav class="flex flex-col py-4 px-8 gap-4 text-lg font-semibold">
+                <a href="#home" class="hover:text-yellow-400 transition" data-key="home"
+                    style="color: var(--text-primary);">Accueil</a>
+                <a href="#about" class="hover:text-yellow-400 transition" data-key="about"
+                    style="color: var(--text-primary);">À propos</a>
+                <a href="#skills" class="hover:text-yellow-400 transition" data-key="skills"
+                    style="color: var(--text-primary);">Compétences</a>
+                <a href="#education" class="hover:text-yellow-400 transition" data-key="education"
+                    style="color: var(--text-primary);">Formation</a>
+                <a href="#services" class="hover:text-yellow-400 transition" data-key="services"
+                    style="color: var(--text-primary);">Services</a>
+                <a href="#projects" class="hover:text-yellow-400 transition" data-key="projects"
+                    style="color: var(--text-primary);">Projets</a>
+                <a href="#contact" class="hover:text-yellow-400 transition" data-key="contact"
+                    style="color: var(--text-primary);">Contact</a>
+                <div class="flex items-center mt-2">
+                    <button class="flex items-center px-3 py-2 bg-yellow-400 text-black rounded-lg"
+                        onclick="toggleLanguage()">
+                        <i class="fas fa-globe mr-2"></i> <span data-key="change-language">Changer de langue</span>
+                    </button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section id="home"
+        class="hero-bg pt-28 pb-16 min-h-screen flex flex-col md:flex-row items-center justify-center relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-full opacity-5">
+            <div class="absolute top-10 left-10 w-20 h-20 rounded-full bg-yellow-400"></div>
+            <div class="absolute top-40 right-20 w-32 h-32 rounded-full bg-yellow-400"></div>
+            <div class="absolute bottom-20 left-1/4 w-24 h-24 rounded-full bg-yellow-400"></div>
+        </div>
+
+        <div class="w-full md:w-1/2 px-6 md:px-12 mb-12 md:mb-0 flex flex-col justify-center animate-fadeInUp"
+            style="animation-delay: 0.2s;">
+            <div
+                class="inline-block bg-yellow-400 text-black px-4 py-1 rounded-full text-sm font-bold mb-4 shadow-lg transform -rotate-2">
+                <i class="fas fa-code mr-1"></i> <span data-key="job-title">Développeur Fullstack</span>
+            </div>
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight mb-4"
+                style="color: var(--text-primary);">
+                <span class="yellow block">Sadiki Abderrahmane</span>
+            </h1>
+            <h2 class="text-xl sm:text-2xl mb-6 font-mono" id="typing-title" style="color: var(--text-secondary);"></h2>
+            <p class="mb-6 text-lg" style="color: var(--text-secondary);" data-key="hero-description">Passionné par le
+                développement web et l'intelligence artificielle. Je conçois des solutions innovantes et performantes
+                adaptées à vos besoins.</p>
+            <div class="flex flex-wrap space-x-0 sm:space-x-4 space-y-4 sm:space-y-0">
+                <a href="#" class="btn-primary flex items-center justify-center" download>
+                    <i class="fas fa-cloud-download-alt mr-2"></i> <span data-key="download-cv">Télécharger CV</span>
+                </a>
+                <a href="#contact" class="btn-outline flex items-center justify-center mt-4 sm:mt-0">
+                    <i class="fas fa-paper-plane mr-2"></i> <span data-key="contact-me">Me contacter</span>
+                </a>
+            </div>
+            <div class="flex mt-8 space-x-5">
+                <a href="https://github.com/sadikiabderrahmane" target="_blank"
+                    class="text-2xl transition-all hover:text-yellow-400 hover:scale-110"
+                    style="color: var(--text-secondary);">
+                    <i class="fab fa-github"></i>
+                </a>
+                <a href="https://www.linkedin.com/in/abderrahmane-sadiki-275329327/" target="_blank"
+                    class="text-2xl transition-all hover:text-yellow-400 hover:scale-110"
+                    style="color: var(--text-secondary);">
+                    <i class="fab fa-linkedin"></i>
+                </a>
+                <a href="mailto:sadikiabderrahmane0@gmail.com"
+                    class="text-2xl transition-all hover:text-yellow-400 hover:scale-110"
+                    style="color: var(--text-secondary);">
+                    <i class="fas fa-envelope"></i>
+                </a>
+            </div>
+        </div>
+        <div class="w-full md:w-1/2 flex items-center justify-center float animate-fadeInUp"
+            style="animation-delay: 0.4s;">
+            <div class="relative">
+                <div
+                    class="absolute inset-0 rounded-full bg-yellow-400 blur-lg opacity-30 transform -translate-x-5 translate-y-5">
+                </div>
+                <img src="tophprfl.jpg" alt="Sadiki Abderrahmane"
+                    class="rounded-3xl shadow-xl w-72 h-72 object-cover relative z-10">
+                <div
+                    class="absolute -top-5 -right-5 bg-yellow-400 text-black font-bold px-3 py-1 rounded-lg shadow-lg transform rotate-12">
+                    <i class="fas fa-star mr-1"></i> <span data-key="available">Disponible</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="max-w-6xl mx-auto px-4 py-16 animate-fadeInUp" style="animation-delay: 0.2s;">
+        <h2 class="section-head mb-10" data-key="about-me">À propos de moi</h2>
+        <div class="flex flex-col md:flex-row md:space-x-10 items-start">
+            <div class="md:w-1/3 flex items-center justify-center mb-8 md:mb-0">
+                <div class="relative">
+                    <div
+                        class="absolute inset-0 rounded-2xl bg-yellow-400 blur-lg opacity-20 transform translate-x-4 translate-y-4">
+                    </div>
+                    <img src="tophprfl.jpg" alt="Sadiki Profile"
+                        class="rounded-2xl w-64 h-80 object-cover border-4 yellow-border relative z-10"
+                        style="border-color: var(--accent-color);">
+                </div>
+            </div>
+            <div class="md:w-2/3">
+                <div class="inline-block px-4 py-1 rounded-full text-sm font-bold mb-4"
+                    style="background-color: var(--accent-color); color: black;">
+                    <i class="fas fa-user-circle mr-1"></i> <span data-key="who-am-i">Qui suis-je?</span>
+                </div>
+                <p class="mb-6 text-lg" style="color: var(--text-primary);">
+                    </span> <span class="yellow font-bold">Abderrahmane Sadiki</span>,
+                    <span data-key="about-description-1">développeur autodidacte et passionné de technologies. Je me
+                        spécialise dans la création de solutions web modernes, d'applications et d'intégrations
+                        d'intelligence artificielle. Mon approche allie technicité et créativité pour répondre
+                        précisément aux besoins des projets.</span>
+                </p>
+                <p class="mb-6" style="color: var(--text-secondary);" data-key="about-description-2">
+                    J'ai acquis mes compétences à travers divers projets personnels et professionnels, en restant
+                    constamment à jour avec les dernières technologies. Je suis particulièrement intéressé par
+                    l'innovation et les défis techniques complexes.
+                </p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-4 text-base mb-8 p-6 rounded-xl"
+                    style="background-color: var(--bg-secondary); box-shadow: var(--card-shadow);">
+                    <div class="flex items-center">
+                        <i class="fas fa-user-graduate text-xl mr-3" style="color: var(--accent-color);"></i>
+                        <div>
+                            <span class="font-bold block" style="color: var(--accent-color);" data-key="age">Âge:</span>
+                            <span style="color: var(--text-secondary);">19 ans</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fas fa-envelope text-xl mr-3" style="color: var(--accent-color);"></i>
+                        <div>
+                            <span class="font-bold block" style="color: var(--accent-color);"
+                                data-key="email">Email:</span>
+                            <span style="color: var(--text-secondary);">sadikiabderrahmane0@gmail.com</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fas fa-map-marker-alt text-xl mr-3" style="color: var(--accent-color);"></i>
+                        <div>
+                            <span class="font-bold block" style="color: var(--accent-color);"
+                                data-key="location">Localisation:</span>
+                            <span style="color: var(--text-secondary);" data-key="location-value">Casablanca,
+                                Maroc</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fas fa-briefcase text-xl mr-3" style="color: var(--accent-color);"></i>
+                        <div>
+                            <span class="font-bold block" style="color: var(--accent-color);"
+                                data-key="status">Statut:</span>
+                            <span style="color: var(--text-secondary);" data-key="status-value">Ouvert aux
+                                opportunités</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex flex-wrap gap-4">
+                    <div class="flex items-center p-4 rounded-xl"
+                        style="background-color: var(--bg-secondary); box-shadow: var(--card-shadow);">
+                        <div class="text-4xl font-bold mr-3" style="color: var(--accent-color);">5+</div>
+                        <div class="uppercase text-xs tracking-wide" style="color: var(--text-secondary);"
+                            data-key="projects-completed">
+                            Projets<br>Complétés</div>
+                    </div>
+                    <div class="flex items-center p-4 rounded-xl"
+                        style="background-color: var(--bg-secondary); box-shadow: var(--card-shadow);">
+                        <div class="text-4xl font-bold mr-3" style="color: var(--accent-color);">2+</div>
+                        <div class="uppercase text-xs tracking-wide" style="color: var(--text-secondary);"
+                            data-key="years-experience">
+                            Années<br>d'Expérience</div>
+                    </div>
+                    <div class="flex items-center p-4 rounded-xl"
+                        style="background-color: var(--bg-secondary); box-shadow: var(--card-shadow);">
+                        <div class="text-4xl font-bold mr-3" style="color: var(--accent-color);">100%</div>
+                        <div class="uppercase text-xs tracking-wide" style="color: var(--text-secondary);"
+                            data-key="client-satisfaction">
+                            Satisfaction<br>Client</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-16" style="background-color: var(--bg-secondary);">
+        <div class="max-w-6xl mx-auto px-4 animate-fadeInUp" style="animation-delay: 0.3s;">
+            <h2 class="section-head mb-10" data-key="my-skills">Mes compétences</h2>
+
+            <div class="flex flex-wrap gap-4 mb-10">
+                <span class="skill-bubble">HTML5</span>
+                <span class="skill-bubble">CSS3</span>
+                <span class="skill-bubble">JavaScript</span>
+                <span class="skill-bubble">React.js</span>
+                <span class="skill-bubble">Node.js</span>
+                <span class="skill-bubble">Python</span>
+                <span class="skill-bubble">PHP</span>
+                <span class="skill-bubble">MySQL</span>
+                <span class="skill-bubble">TailwindCSS</span>
+                <span class="skill-bubble">Git</span>
+                <span class="skill-bubble">Machine Learning</span>
+                <span class="skill-bubble">UI/UX Design</span>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-10">
+                <div>
+                    <h3 class="text-xl font-bold mb-5" style="color: var(--text-primary);" data-key="frontend-dev">
+                        Développement Front-end</h3>
+
+                    <div class="mb-4">
+                        <div class="flex justify-between mb-1">
+                            <span style="color: var(--text-secondary);">HTML/CSS</span>
+                            <span style="color: var(--accent-color);">100%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 100%"></div>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <div class="flex justify-between mb-1">
+                            <span style="color: var(--text-secondary);">JavaScript</span>
+                            <span style="color: var(--accent-color);">85%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 85%"></div>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <div class="flex justify-between mb-1">
+                            <span style="color: var(--text-secondary);">React.js</span>
+                            <span style="color: var(--accent-color);">80%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 80%"></div>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <div class="flex justify-between mb-1">
+                            <span style="color: var(--text-secondary);">TailwindCSS</span>
+                            <span style="color: var(--accent-color);">90%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 90%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="text-xl font-bold mb-5" style="color: var(--text-primary);" data-key="backend-dev">
+                        Développement Back-end</h3>
+
+                    <div class="mb-4">
+                        <div class="flex justify-between mb-1">
+                            <span style="color: var(--text-secondary);">Node.js</span>
+                            <span style="color: var(--accent-color);">70%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 70%"></div>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <div class="flex justify-between mb-1">
+                            <span style="color: var(--text-secondary);">Python</span>
+                            <span style="color: var(--accent-color);">85%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 85%"></div>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <div class="flex justify-between mb-1">
+                            <span style="color: var(--text-secondary);" data-key="databases">Bases de données</span>
+                            <span style="color: var(--accent-color);">80%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 80%"></div>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <div class="flex justify-between mb-1">
+                            <span style="color: var(--text-secondary);">API Development</span>
+                            <span style="color: var(--accent-color);">85%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 85%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education -->
+    <section id="education" class="py-16 animate-fadeInUp" style="animation-delay: 0.4s;">
+        <div class="max-w-6xl mx-auto px-4">
+            <h2 class="section-head mb-10" data-key="education">Formation</h2>
+
+            <div class="relative timeline">
+                <div class="timeline-item">
+                    <div class="timeline-content" data-aos="fade-right">
+                        <div class="yellow font-semibold text-lg">2023-2024</div>
+                        <div class="font-bold text-xl mb-2" style="color: var(--text-primary);" data-key="high-school">
+                            Baccalauréat</div>
+                        <div style="color: var(--text-secondary);" data-key="high-school-location">Sciences, Lycée
+                            Lahlou, Casablanca</div>
+                        <p class="mt-2" style="color: var(--text-secondary);" data-key="high-school-description">
+                            Formation scientifique solide avec spécialisation en mathématiques et physique.</p>
+                        <a href="https://www.facebook.com/search/top?q=institution%20lahlou%20anfa&locale=fr_FR"
+                            target="_blank" class="inline-block mt-2 text-sm font-medium hover:underline"
+                            style="color: var(--accent-color);">
+                            <i class="fas fa-external-link-alt mr-1"></i> <span data-key="learn-more">En savoir
+                                plus</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="timeline-item right">
+                    <div class="timeline-content" data-aos="fade-left">
+                        <div class="yellow font-semibold text-lg">2024-2026</div>
+                        <div class="font-bold text-xl mb-2" style="color: var(--text-primary);"
+                            data-key="digital-development">Développement Digital</div>
+                        <div style="color: var(--text-secondary);" data-key="digital-development-location">ISTA ROCHES
+                            NOIRES, Casablanca</div>
+                        <p class="mt-2" style="color: var(--text-secondary);"
+                            data-key="digital-development-description">
+                            Formation technique avancée en développement d'applications et programmation.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-content" data-aos="fade-right">
+                        <div class="yellow font-semibold text-lg">2026-2029</div>
+                        <div class="font-bold text-xl mb-2" style="color: var(--text-primary);"
+                            data-key="computer-engineering">Ingénierie Informatique</div>
+                        <div style="color: var(--text-secondary);" data-key="computer-engineering-location">École
+                            Marocaine des Sciences de l'Ingénieur, Casablanca</div>
+                        <p class="mt-2" style="color: var(--text-secondary);"
+                            data-key="computer-engineering-description">
+                            Formation d'ingénieur avec spécialisation en développement logiciel et intelligence
+                            artificielle.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-16">
+                <h3 class="text-xl font-bold mb-5" style="color: var(--text-primary);" data-key="certifications">
+                    Certifications</h3>
+                <div class="grid sm:grid-cols-2 gap-6">
+                    <div class="p-5 rounded-xl"
+                        style="background-color: var(--card-bg); box-shadow: var(--card-shadow);">
+                        <div class="flex items-center mb-3">
+                            <i class="fab fa-python text-2xl mr-3" style="color: var(--accent-color);"></i>
+                            <span class="font-bold" style="color: var(--text-primary);" data-key="python-development">
+                                Développement Python</span>
+                        </div>
+                        <div class="flex flex-wrap">
+                            <span class="badge"><i class="fas fa-award"></i> Coursera</span>
+                            <span class="badge"><i class="fas fa-award"></i> Hackerrank</span>
+                            <span class="badge"><i class="fas fa-award"></i> Udemy</span>
+                        </div>
+                    </div>
+
+                    <div class="p-5 rounded-xl"
+                        style="background-color: var(--card-bg); box-shadow: var(--card-shadow);">
+                        <div class="flex items-center mb-3">
+                            <i class="fas fa-brain text-2xl mr-3" style="color: var(--accent-color);"></i>
+                            <span class="font-bold" style="color: var(--text-primary);" data-key="deep-learning">Deep
+                                Learning & Data Analytics</span>
+                        </div>
+                        <div class="flex flex-wrap">
+                            <span class="badge"><i class="fas fa-award"></i> Coursera</span>
+                            <span class="badge"><i class="fas fa-award"></i> IBM</span>
+                        </div>
+                    </div>
+
+                    <div class="p-5 rounded-xl"
+                        style="background-color: var(--card-bg); box-shadow: var(--card-shadow);">
+                        <div class="flex items-center mb-3">
+                            <i class="fab fa-js text-2xl mr-3" style="color: var(--accent-color);"></i>
+                            <span class="font-bold" style="color: var(--text-primary);"
+                                data-key="javascript-frameworks">
+                                JavaScript & Frameworks</span>
+                        </div>
+                        <div class="flex flex-wrap">
+                            <span class="badge"><i class="fas fa-award"></i> Udemy</span>
+                            <span class="badge"><i class="fas fa-award"></i> FreeCodeCamp</span>
+                        </div>
+                    </div>
+
+                    <div class="p-5 rounded-xl"
+                        style="background-color: var(--card-bg); box-shadow: var(--card-shadow);">
+                        <div class="flex items-center mb-3">
+                            <i class="fas fa-laptop-code text-2xl mr-3" style="color: var(--accent-color);"></i>
+                            <span class="font-bold" style="color: var(--text-primary);" data-key="responsive-web">Web
+                                Design Responsive</span>
+                        </div>
+                        <div class="flex flex-wrap">
+                            <span class="badge"><i class="fas fa-award"></i> FreeCodeCamp</span>
+                            <span class="badge"><i class="fas fa-award"></i> Udemy</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="py-16" style="background-color: var(--bg-secondary);">
+        <div class="max-w-6xl mx-auto px-4 animate-fadeInUp" style="animation-delay: 0.5s;">
+            <h2 class="section-head mb-10" data-key="services">Services</h2>
+            <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-8">
+                <div
+                    class="highlight-card p-6 flex flex-col items-center text-center transition duration-300 hover:-translate-y-2 border-b-4 border-yellow-400">
+                    <div class="w-16 h-16 rounded-full flex items-center justify-center mb-4"
+                        style="background-color: var(--accent-color);">
+                        <i class="fas fa-code text-black text-2xl"></i>
+                    </div>
+                    <div class="font-bold text-lg mb-3" style="color: var(--text-primary);" data-key="web-development">
+                        Développement Web</div>
+                    <div style="color: var(--text-secondary);" data-key="web-development-description">Création de sites
+                        web modernes et applications utilisant React, Next.js et Vue.</div>
+                </div>
+
+                <div
+                    class="highlight-card p-6 flex flex-col items-center text-center transition duration-300 hover:-translate-y-2 border-b-4 border-yellow-400">
+                    <div class="w-16 h-16 rounded-full flex items-center justify-center mb-4"
+                        style="background-color: var(--accent-color);">
+                        <i class="fas fa-database text-black text-2xl"></i>
+                    </div>
+                    <div class="font-bold text-lg mb-3" style="color: var(--text-primary);" data-key="backend-systems">
+                        Systèmes Backend</div>
+                    <div style="color: var(--text-secondary);" data-key="backend-systems-description">APIs robustes et
+                        solutions cloud (Node, Python, PHP)</div>
+                </div>
+
+                 <div
+                    class="highlight-card p-6 flex flex-col items-center text-center transition duration-300 hover:-translate-y-2 border-b-4 border-yellow-400">
+                    <div class="w-16 h-16 rounded-full flex items-center justify-center mb-4"
+                        style="background-color: var(--accent-color);">
+                        <i class="fas fa-robot text-black text-2xl"></i>
+                    </div>
+                    <div class="font-bold text-lg mb-3" style="color: var(--text-primary);" data-key="machine-learning">
+                        Machine Learning</div>
+                    <div style="color: var(--text-secondary);" data-key="machine-learning-description">Projets ML, IA,
+                        NLP et Data Science personnalisés</div>
+                </div>
+            
+                    <div
+                    class="highlight-card p-6 flex flex-col items-center text-center transition duration-300 hover:-translate-y-2 border-b-4 border-yellow-400">
+                    <div class="w-16 h-16 rounded-full flex items-center justify-center mb-4"
+                        style="background-color: var(--accent-color);">
+                        <i class="fas fa-lightbulb text-black text-2xl"></i>
+                    </div>
+                    <div class="font-bold text-lg mb-3" style="color: var(--text-primary);" data-key="ai-tools">Outils
+                        IA</div>
+                    <div style="color: var(--text-secondary);" data-key="ai-tools-description">Automatisation, chatbots
+                                et solutions personnalisées</div>
+                    </div>
+
+                <div
+                    class="highlight-card p-6 flex flex-col items-center text-center transition duration-300 hover:-translate-y-2 border-b-4 border-yellow-400">
+                    <div class="w-16 h-16 rounded-full flex items-center justify-center mb-4"
+                        style="background-color: var(--accent-color);">
+                        <i class="fas fa-layer-group text-black text-2xl"></i>
+                    </div>
+                    <div class="font-bold text-lg mb-3" style="color: var(--text-primary);"
+                        data-key="databases-service">
+                        Bases de données</div>
+                    <div style="color: var(--text-secondary);" data-key="databases-service-description">Conception, mise
+                        à l'échelle et optimisation (SQL/NoSQL)</div>
+                </div>
+                <div
+                    class="highlight-card p-6 flex flex-col items-center text-center transition duration-300 hover:-translate-y-2 border-b-4 border-yellow-400">
+                    <div class="w-16 h-16 rounded-full flex items-center justify-center mb-4"
+                        style="background-color: var(--accent-color);">
+                        <i class="fas fa-pen-nib text-black text-2xl"></i>
+                    </div>
+                    <div class="font-bold text-lg mb-3" style="color: var(--text-primary);" data-key="ui-ux-design">
+                        Design UI/UX</div>
+                    <div style="color: var(--text-secondary);" data-key="ui-ux-design-description">Interfaces modernes
+                        centrées sur l'utilisateur (Figma, Adobe XD)</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" class="py-16">
+        <div class="max-w-6xl mx-auto px-4 animate-fadeInUp" style="animation-delay: 0.6s;">
+            <h2 class="section-head mb-10" data-key="projects">Projets</h2>
+
+            <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-8">
+                <div class="project-card rounded-xl overflow-hidden"
+                    style="background-color: var(--card-bg); box-shadow: var(--card-shadow);">
+                    <div class="relative overflow-hidden group">
+                        <img src="photo-1625535069654-cfeb8f829088.avif"
+                            alt="Projet 1"
+                            class="h-48 w-full object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
+                            <div class="p-4">
+                                <div class="flex gap-3">
+                                   
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <div class="font-bold text-lg mb-2" style="color: var(--text-primary);"
+                            data-key="project-1-title">AI Chatbot Builder</div>
+                        <div class="mb-3" style="color: var(--text-secondary);" data-key="project-1-description">
+                            Plateforme SaaS de création de chatbot IA par glisser-déposer pour les entreprises.</div>
+                        <div class="flex flex-wrap gap-2 text-xs font-mono">
+                            <span class="bg-yellow text-black px-2 py-1 rounded">React</span>
+                            <span class="bg-yellow text-black px-2 py-1 rounded">Node.js</span>
+                            <span class="bg-yellow text-black px-2 py-1 rounded">AI</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card rounded-xl overflow-hidden"
+                    style="background-color: var(--card-bg); box-shadow: var(--card-shadow);">
+                    <div class="relative overflow-hidden group">
+                        <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?fit=crop&w=400&q=80"
+                            alt="Projet 2"
+                            class="h-48 w-full object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
+                            <div class="p-4">
+                                <div class="flex gap-3">
+                                   
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <div class="font-bold text-lg mb-2" style="color: var(--text-primary);"
+                            data-key="project-2-title">Portfolio Generator</div>
+                        <div class="mb-3" style="color: var(--text-secondary);" data-key="project-2-description">Outil
+                            pour développeurs permettant de générer des portfolios personnalisables en quelques minutes.
+                        </div>
+                        <div class="flex flex-wrap gap-2 text-xs font-mono">
+                            <span class="bg-yellow text-black px-2 py-1 rounded">Vue</span>
+                            <span class="bg-yellow text-black px-2 py-1 rounded">TailwindCSS</span>
+                            <span class="bg-yellow text-black px-2 py-1 rounded">Node.js</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card rounded-xl overflow-hidden"
+                    style="background-color: var(--card-bg); box-shadow: var(--card-shadow);">
+                    <div class="relative overflow-hidden group">
+                        <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?fit=crop&w=400&q=80"
+                            alt="Projet 3"
+                            class="h-48 w-full object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
+                            <div class="p-4">
+                                <div class="flex gap-3">
+                                   
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <div class="font-bold text-lg mb-2" style="color: var(--text-primary);"
+                            data-key="project-3-title">HealthTracker ML</div>
+                        <div class="mb-3" style="color: var(--text-secondary);" data-key="project-3-description">
+                            Plateforme de machine learning pour la visualisation et la prédiction de données de santé.
+                        </div>
+                        <div class="flex flex-wrap gap-2 text-xs font-mono">
+                            <span class="bg-yellow text-black px-2 py-1 rounded">Python</span>
+                            <span class="bg-yellow text-black px-2 py-1 rounded">scikit-learn</span>
+                            <span class="bg-yellow text-black px-2 py-1 rounded">Flask</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="py-16" style="background-color: var(--bg-secondary);">
+        <div class="max-w-5xl mx-auto px-4 animate-fadeInUp" style="animation-delay: 0.7s;">
+            <h2 class="section-head mb-10" data-key="contact">Contact</h2>
+
+            <div class="grid md:grid-cols-5 gap-8">
+                <div class="md:col-span-2">
+                    <div class="rounded-xl p-6 mb-6"
+                        style="background-color: var(--card-bg); box-shadow: var(--card-shadow);">
+                        <h3 class="text-xl font-bold mb-4" style="color: var(--text-primary);"
+                            data-key="lets-talk-project">Parlons de votre projet</h3>
+                        <p class="mb-6" style="color: var(--text-secondary);" data-key="contact-description">Vous avez
+                            un
+                            projet en tête ? N'hésitez pas à me contacter pour en discuter et voir comment je peux vous
+                            aider.</p>
+
+                        <div class="space-y-4">
+                            <div class="flex items-center">
+                                <div class="w-12 h-12 rounded-full flex items-center justify-center mr-4"
+                                    style="background-color: var(--accent-color);">
+                                    <i class="fas fa-envelope text-black text-xl"></i>
+                                </div>
+                                <div>
+                                    <div class="text-sm" style="color: var(--text-secondary);" data-key="email-label">
+                                        Email</div>
+                                    <a href="mailto:sadikiabderrahmane0@gmail.com" class="font-medium hover:underline"
+                                        style="color: var(--text-primary);">sadikiabderrahmane0@gmail.com</a>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center">
+                                <div class="w-12 h-12 rounded-full flex items-center justify-center mr-4"
+                                    style="background-color: var(--accent-color);">
+                                    <i class="fas fa-map-marker-alt text-black text-xl"></i>
+                                </div>
+                                <div>
+                                    <div class="text-sm" style="color: var(--text-secondary);"
+                                        data-key="location-label">Localisation</div>
+                                    <div class="font-medium" style="color: var(--text-primary);"
+                                        data-key="location-contact-value">Casablanca, Maroc</div>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center">
+                                <div class="w-12 h-12 rounded-full flex items-center justify-center mr-4"
+                                    style="background-color: var(--accent-color);">
+                                    <i class="fas fa-share-alt text-black text-xl"></i>
+                                </div>
+                                <div>
+                                    <div class="text-sm" style="color: var(--text-secondary);"
+                                        data-key="social-networks">
+                                        Réseaux sociaux</div>
+                                    <div class="flex space-x-3 mt-1">
+                                        <a href="https://github.com/" target="_blank"
+                                            class="hover:text-yellow-400 transition"
+                                            style="color: var(--text-primary);"><i class="fab fa-github"></i></a>
+                                        <a href="https://linkedin.com/" target="_blank"
+                                            class="hover:text-yellow-400 transition"
+                                            style="color: var(--text-primary);"><i class="fab fa-linkedin"></i></a>
+                                        <a href="https://twitter.com/" target="_blank"
+                                            class="hover:text-yellow-400 transition"
+                                            style="color: var(--text-primary);"><i class="fab fa-twitter"></i></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="md:col-span-3">
+                    <form id="contactForm" class="rounded-xl p-8"
+                        style="background-color: var(--card-bg); box-shadow: var(--card-shadow);">
+                        <div class="grid md:grid-cols-2 gap-6 mb-4">
+                            <div>
+                                <label for="name" class="block font-medium mb-2" style="color: var(--text-primary);"
+                                    data-key="name">Nom</label>
+                                <input type="text" id="name" name="name" required class="form-input">
+                            </div>
+                            <div>
+                                <label for="email" class="block font-medium mb-2" style="color: var(--text-primary);"
+                                    data-key="email-contact">Email</label>
+                                <input type="email" id="email" name="email" required class="form-input">
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="subject" class="block font-medium mb-2" style="color: var(--text-primary);"
+                                data-key="subject">Sujet</label>
+                            <input type="text" id="subject" name="subject" required class="form-input">
+                        </div>
+
+                        <div class="mb-6">
+                            <label for="message" class="block font-medium mb-2" style="color: var(--text-primary);"
+                                data-key="message">Message</label>
+                            <textarea id="message" name="message" rows="4" required class="form-input"></textarea>
+                        </div>
+
+                        <button type="submit" id="submitButton"
+                            class="btn-primary w-full flex items-center justify-center">
+                            <i class="fas fa-paper-plane mr-2"></i> <span data-key="send-message">Envoyer message</span>
+                        </button>
+
+                        <p id="formStatus" class="mt-4 text-center font-bold"></p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-10 border-t" style="background-color: var(--bg-primary); border-color: var(--border-color);">
+        <div class="max-w-6xl mx-auto px-4 flex flex-col items-center">
+            <div class="mb-4">
+                <a href="#home" class="font-bold text-2xl yellow">SADIKI ABDERRAHMANE</a>
+            </div>
+            <div class="space-x-8 mb-6">
+                <a href="#home" class="nav-link" data-key="home" style="color: var(--text-secondary);">Accueil</a>
+                <a href="#about" class="nav-link" data-key="about" style="color: var(--text-secondary);">À propos</a>
+                <a href="#projects" class="nav-link" data-key="projects"
+                    style="color: var(--text-secondary);">Projets</a>
+                <a href="#contact" class="nav-link" data-key="contact" style="color: var(--text-secondary);">Contact</a>
+            </div>
+            <div class="space-x-6 mb-6 text-xl">
+                <a href="https://github.com/" target="_blank" class="hover:text-yellow-400 transition"
+                    style="color: var(--text-secondary);"><i class="fab fa-github"></i></a>
+                <a href="https://linkedin.com/" target="_blank" class="hover:text-yellow-400 transition"
+                    style="color: var(--text-secondary);"><i class="fab fa-linkedin"></i></a>
+                <a href="mailto:sadikiabderrahmane0@gmail.com" class="hover:text-yellow-400 transition"
+                    style="color: var(--text-secondary);"><i class="fas fa-envelope"></i></a>
+            </div>
+            <div class="text-xs mb-2" style="color: var(--text-secondary);" data-key="made-with">
+                Réalisé avec <span class="yellow">TailwindCSS</span> et <span class="yellow">JavaScript</span>
+            </div>
+            <div class="text-sm" style="color: var(--text-secondary);" data-key="copyright">© 2025 Sadiki Abderrahmane.
+                Tous droits réservés.</div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Translations dictionary
+        const translations = {
+            'fr': {
+                'home': 'Accueil',
+                'about': 'À propos',
+                'skills': 'Compétences',
+                'education': 'Formation',
+                'services': 'Services',
+                'projects': 'Projets',
+                'contact': 'Contact',
+                'change-language': 'Changer de langue',
+                'job-title': 'Développeur Fullstack',
+                'i-am': 'Je suis',
+                'hero-description': 'Passionné par le développement web et l\'intelligence artificielle. Je conçois des solutions innovantes et performantes adaptées à vos besoins.',
+                'download-cv': 'Télécharger CV',
+                'contact-me': 'Me contacter',
+                'available': 'Disponible',
+                'about-me': 'À propos de moi',
+                'who-am-i': 'Qui suis-je?',
+                'i-am-p1': 'Je suis',
+                'about-description-1': 'développeur autodidacte et passionné de technologies. Je me spécialise dans la création de solutions web modernes, d\'applications et d\'intégrations d\'intelligence artificielle. Mon approche allie technicité et créativité pour répondre précisément aux besoins des projets.',
+                'about-description-2': 'J\'ai acquis mes compétences à travers divers projets personnels et professionnels, en restant constamment à jour avec les dernières technologies. Je suis particulièrement intéressé par l\'innovation et les défis techniques complexes.',
+                'age': 'Âge:',
+                'email': 'Email:',
+                'location': 'Localisation:',
+                'location-value': 'Casablanca, Maroc',
+                'status': 'Statut:',
+                'status-value': 'Ouvert aux opportunités',
+                'projects-completed': 'Projets<br>Complétés',
+                'years-experience': 'Années<br>d\'Expérience',
+                'client-satisfaction': 'Satisfaction<br>Client',
+                'my-skills': 'Mes compétences',
+                'frontend-dev': 'Développement Front-end',
+                'backend-dev': 'Développement Back-end',
+                'databases': 'Bases de données',
+                'high-school': 'Baccalauréat',
+                'high-school-location': 'Sciences, Lycée Lahlou, Casablanca',
+                'high-school-description': 'Formation scientifique solide avec spécialisation en mathématiques et physique.',
+                'learn-more': 'En savoir plus',
+                'digital-development': 'Développement Digital',
+                'digital-development-location': 'ISTA ROCHES NOIRES, Casablanca',
+                'digital-development-description': 'Formation technique avancée en développement d\'applications et programmation.',
+                'computer-engineering': 'Ingénierie Informatique',
+                'computer-engineering-location': 'École Marocaine des Sciences de l\'Ingénieur, Casablanca',
+                'computer-engineering-description': 'Formation d\'ingénieur avec spécialisation en développement logiciel et intelligence artificielle.',
+                'certifications': 'Certifications',
+                'python-development': 'Développement Python',
+                'deep-learning': 'Deep Learning & Data Analytics',
+                'javascript-frameworks': 'JavaScript & Frameworks',
+                'responsive-web': 'Web Design Responsive',
+                'web-development': 'Développement Web',
+                'web-development-description': 'Création de sites web modernes et applications utilisant React, Next.js et Vue.',
+                'backend-systems': 'Systèmes Backend',
+                'backend-systems-description': 'APIs robustes et solutions cloud (Node, Express, Python, PHP)',
+                'machine-learning': 'Machine Learning',
+                'machine-learning-description': 'Projets ML, IA, NLP et Data Science personnalisés',
+                'databases-service': 'Bases de données',
+                'databases-service-description': 'Conception, mise à l\'échelle et optimisation (SQL/NoSQL)',
+                'ai-tools': 'Outils IA',
+                'ai-tools-description': 'Automatisation, chatbots et solutions personnalisées',
+                'ui-ux-design': 'Design UI/UX',
+                'ui-ux-design-description': 'Interfaces modernes centrées sur l\'utilisateur (Figma, Adobe XD)',
+                'project-1-title': 'AI Chatbot Builder',
+                'project-1-description': 'Plateforme SaaS de création de chatbot IA par glisser-déposer pour les entreprises.',
+                'project-2-title': 'Portfolio Generator',
+                'project-2-description': 'Outil pour développeurs permettant de générer des portfolios personnalisables en quelques minutes.',
+                'project-3-title': 'HealthTracker ML',
+                'project-3-description': 'Plateforme de machine learning pour la visualisation et la prédiction de données de santé.',
+                'view-all-projects': 'Voir tous les projets sur GitHub',
+                'lets-talk-project': 'Parlons de votre projet',
+                'contact-description': 'Vous avez un projet en tête ? N\'hésitez pas à me contacter pour en discuter et voir comment je peux vous aider.',
+                'email-label': 'Email',
+                'location-label': 'Localisation',
+                'location-contact-value': 'Casablanca, Maroc',
+                'social-networks': 'Réseaux sociaux',
+                'name': 'Nom',
+                'email-contact': 'Email',
+                'subject': 'Sujet',
+                'message': 'Message',
+                'send-message': 'Envoyer message',
+                'message-sent': 'Message envoyé avec succès!',
+                'please-enter-name': 'Veuillez saisir votre nom.',
+                'please-enter-valid-email': 'Veuillez saisir un email valide.',
+                'message-too-short': 'Votre message est trop court.',
+                'made-with': 'Réalisé avec <span class="yellow">TailwindCSS</span> et <span class="yellow">JavaScript</span>',
+                'copyright': '© 2025 Sadiki Abderrahmane. Tous droits réservés.'
+            },
+            'en': {
+                'home': 'Home',
+                'about': 'About',
+                'skills': 'Skills',
+                'education': 'Education',
+                'services': 'Services',
+                'projects': 'Projects',
+                'contact': 'Contact',
+                'change-language': 'Change language',
+                'job-title': 'Fullstack Developer',
+                'i-am': 'I am',
+                'hero-description': 'Passionate about web development and artificial intelligence. I design innovative and efficient solutions tailored to your needs.',
+                'download-cv': 'Download CV',
+                'contact-me': 'Contact me',
+                'available': 'Available',
+                'about-me': 'About me',
+                'who-am-i': 'Who am I?',
+                'i-am-p1': 'I am',
+                'about-description-1': 'a self-taught developer passionate about technology. I specialize in creating modern web solutions, applications and artificial intelligence integrations. My approach combines technical expertise and creativity to precisely meet project needs.',
+                'about-description-2': 'I gained my skills through various personal and professional projects, constantly staying up to date with the latest technologies. I am particularly interested in innovation and complex technical challenges.',
+                'age': 'Age:',
+                'email': 'Email:',
+                'location': 'Location:',
+                'location-value': 'Casablanca, Morocco',
+                'status': 'Status:',
+                'status-value': 'Open to opportunities',
+                'projects-completed': 'Projects<br>Completed',
+                'years-experience': 'Years of<br>Experience',
+                'client-satisfaction': 'Client<br>Satisfaction',
+                'my-skills': 'My skills',
+                'frontend-dev': 'Frontend Development',
+                'backend-dev': 'Backend Development',
+                'databases': 'Databases',
+                'high-school': 'High School Diploma',
+                'high-school-location': 'Sciences, Lycée Lahlou, Casablanca',
+                'high-school-description': 'Solid scientific education with specialization in mathematics and physics.',
+                'learn-more': 'Learn more',
+                'digital-development': 'Digital Development',
+                'digital-development-location': 'ISTA ROCHES NOIRES, Casablanca',
+                'digital-development-description': 'Advanced technical training in application development and programming.',
+                'computer-engineering': 'Computer Engineering',
+                'computer-engineering-location': 'Moroccan School of Engineering Sciences, Casablanca',
+                'computer-engineering-description': 'Engineering training with specialization in software development and artificial intelligence.',
+                'certifications': 'Certifications',
+                'python-development': 'Python Development',
+                'deep-learning': 'Deep Learning & Data Analytics',
+                'javascript-frameworks': 'JavaScript & Frameworks',
+                'responsive-web': 'Responsive Web Design',
+                'web-development': 'Web Development',
+                'web-development-description': 'Creation of modern websites and applications using React, Next.js and Vue.',
+                'backend-systems': 'Backend Systems',
+                'backend-systems-description': 'Robust APIs and cloud solutions (Node, Express, Python, PHP)',
+                'machine-learning': 'Machine Learning',
+                'machine-learning-description': 'Custom ML, AI, NLP and Data Science projects',
+                'databases-service': 'Databases',
+                'databases-service-description': 'Design, scaling and optimization (SQL/NoSQL)',
+                'ai-tools': 'AI Tools',
+                'ai-tools-description': 'Automation, chatbots and custom solutions',
+                'ui-ux-design': 'UI/UX Design',
+                'ui-ux-design-description': 'Modern user-centered interfaces (Figma, Adobe XD)',
+                'project-1-title': 'AI Chatbot Builder',
+                'project-1-description': 'SaaS platform for creating AI chatbots with drag-and-drop for businesses.',
+                'project-2-title': 'Portfolio Generator',
+                'project-2-description': 'Tool for developers to generate customizable portfolios in minutes.',
+                'project-3-title': 'HealthTracker ML',
+                'project-3-description': 'Machine learning platform for health data visualization and prediction.',
+                'view-all-projects': 'View all projects on GitHub',
+                'lets-talk-project': 'Let\'s talk about your project',
+                'contact-description': 'Do you have a project in mind? Feel free to contact me to discuss it and see how I can help you.',
+                'email-label': 'Email',
+                'location-label': 'Location',
+                'location-contact-value': 'Casablanca, Morocco',
+                'social-networks': 'Social networks',
+                'name': 'Name',
+                'email-contact': 'Email',
+                'subject': 'Subject',
+                'message': 'Message',
+                'send-message': 'Send message',
+                'message-sent': 'Message sent successfully!',
+                'please-enter-name': 'Please enter your name.',
+                'please-enter-valid-email': 'Please enter a valid email.',
+                'message-too-short': 'Your message is too short.',
+                'made-with': 'Made with <span class="yellow">TailwindCSS</span> and <span class="yellow">JavaScript</span>',
+                'copyright': '© 2025 Sadiki Abderrahmane. All rights reserved.'
+            }
+        };
+
+        // Typing animation titles
+        const typingTitlesFr = [
+            "Développeur Fullstack | Enthousiaste IA",
+            "Ingénieur Web & Mobile",
+            "Développeur Machine Learning"
+        ];
+
+        const typingTitlesEn = [
+            "Fullstack Developer | AI Enthusiast",
+            "Web & Mobile Engineer",
+            "Machine Learning Developer"
+        ];
+
+        // Current language
+        let currentLanguage = 'fr';
+
+        // Set language function
+        function setLanguage(lang) {
+            currentLanguage = lang;
+            document.getElementById('currentLang').textContent = lang.toUpperCase();
+            document.documentElement.setAttribute('lang', lang);
+
+            // Update all translations
+            document.querySelectorAll('[data-key]').forEach(element => {
+                const key = element.getAttribute('data-key');
+                if (translations[lang][key]) {
+                    if (element.tagName === 'INPUT' || element.tagName === 'TEXTAREA') {
+                        element.placeholder = translations[lang][key];
+                    } else {
+                        element.innerHTML = translations[lang][key];
+                    }
+                }
+            });
+
+            // Update localStorage
+            localStorage.setItem('sadiki_language', lang);
+
+            // Restart typing animation with new language
+            resetTypingAnimation(lang === 'fr' ? typingTitlesFr : typingTitlesEn);
+        }
+
+        // Toggle language
+        function toggleLanguage() {
+            const newLang = currentLanguage === 'fr' ? 'en' : 'fr';
+            setLanguage(newLang);
+        }
+
+        // Language selector click handler
+        document.getElementById('langSelector').addEventListener('click', toggleLanguage);
+
+        // Initialize language
+        function initLanguage() {
+            const savedLanguage = localStorage.getItem('sadiki_language') || 'fr';
+            setLanguage(savedLanguage);
+        }
+
+        // Reset typing animation
+        function resetTypingAnimation(titles) {
+            // Stop current animation
+            clearTimeout(typingTimeout);
+
+            // Reset variables
+            titleIdx = 0;
+            charPos = 0;
+            isTyping = true;
+
+            // Start again
+            setTimeout(function () {
+                typeAnimation(titles);
+            }, 500);
+        }
+
+        // Theme toggle (local storage) - CORRECTION DU MODE SOMBRE/CLAIR
+        const htmlElement = document.documentElement;
+        let darkMode = true;
+
+        function setTheme(isDark) {
+            // Appliquer ou retirer la classe dark sur le document
+            if (isDark) {
+                htmlElement.classList.add('dark');
+            } else {
+                htmlElement.classList.remove('dark');
+            }
+
+            // Changer l'icône du bouton
+            const themeIcon = document.getElementById('themeToggle').querySelector('i');
+            if (isDark) {
+                themeIcon.className = 'fas fa-moon';
+            } else {
+                themeIcon.className = 'fas fa-sun';
+            }
+
+            // Sauvegarder le choix dans localStorage
+            localStorage.setItem('sadiki_theme', isDark ? 'dark' : 'light');
+            darkMode = isDark;
+        }
+
+        // Initialiser le thème au chargement de la page
+        function initTheme() {
+            const savedTheme = localStorage.getItem('sadiki_theme');
+            // Si préférence sauvée, l'utiliser, sinon utiliser préférence système
+            const prefersDark = savedTheme
+                ? savedTheme === 'dark'
+                : window.matchMedia('(prefers-color-scheme: dark)').matches;
+            setTheme(prefersDark);
+        }
+
+        // Écouter le clic sur le bouton de thème
+        document.getElementById('themeToggle').addEventListener('click', function () {
+            setTheme(!darkMode);
+        });
+
+        // Mobile Menu
+        document.getElementById('navToggle').addEventListener('click', function () {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        });
+
+        // Mobile nav close on link click
+        document.querySelectorAll('#mobileMenu a').forEach(a => {
+            a.addEventListener('click', function () {
+                document.getElementById('mobileMenu').classList.add('hidden');
+            });
+        });
+
+        // Animation au défilement - Effet de fondu
+        function animateOnScroll() {
+            const elements = document.querySelectorAll('.animate-fadeInUp');
+            elements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+
+                if (elementTop < window.innerHeight - elementVisible) {
+                    element.style.opacity = "1";
+                    element.style.transform = "translateY(0)";
+                }
+            });
+        }
+
+        // Typing animation for hero title
+        let titleIdx = 0, charPos = 0, isTyping = true;
+        const titleElement = document.getElementById('typing-title');
+        let typingTimeout;
+
+        function typeAnimation(titles) {
+            const currentTitle = titles[titleIdx];
+
+            if (isTyping) {
+                // Phase de frappe
+                titleElement.textContent = currentTitle.slice(0, charPos++) + '█';
+
+                if (charPos > currentTitle.length) {
+                    isTyping = false;
+                    typingTimeout = setTimeout(function () {
+                        typeAnimation(titles);
+                    }, 1500); // Pause une fois le texte entièrement tapé
+                } else {
+                    typingTimeout = setTimeout(function () {
+                        typeAnimation(titles);
+                    }, 80); // Vitesse de frappe
+                }
+            } else {
+                // Phase d'effacement
+                charPos--;
+                titleElement.textContent = currentTitle.slice(0, charPos) + '█';
+
+                if (charPos === 0) {
+                    isTyping = true;
+                    titleIdx = (titleIdx + 1) % titles.length; // Passer au titre suivant
+                    typingTimeout = setTimeout(function () {
+                        typeAnimation(titles);
+                    }, 500); // Pause avant de commencer le prochain titre
+                } else {
+                    typingTimeout = setTimeout(function () {
+                        typeAnimation(titles);
+                    }, 40); // Vitesse d'effacement
+                }
+            }
+        }
+
+        // Contact form validation
+        document.getElementById('contactForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            // Récupérer les valeurs du formulaire
+            const name = this.name.value.trim();
+            const email = this.email.value.trim();
+            const subject = this.subject ? this.subject.value.trim() : 'Sans sujet';
+            const message = this.message.value.trim();
+
+            // Valider les entrées
+            let isValid = true;
+            let statusMessage = '';
+
+            if (!name) {
+                isValid = false;
+                statusMessage = currentLanguage === 'fr' ? 'Veuillez saisir votre nom.' : 'Please enter your name.';
+            } else if (!/^[^@]+@[^@]+\.[^@]+$/.test(email)) {
+                isValid = false;
+                statusMessage = currentLanguage === 'fr' ? 'Veuillez saisir un email valide.' : 'Please enter a valid email.';
+            } else if (message.length < 5) {
+                isValid = false;
+                statusMessage = currentLanguage === 'fr' ? 'Votre message est trop court.' : 'Your message is too short.';
+            }
+
+            // Afficher le message de statut
+            const statusElement = document.getElementById('formStatus');
+
+            if (!isValid) {
+                statusElement.textContent = statusMessage;
+                statusElement.style.color = '#ff4747';
+            } else {
+                // Simuler l'envoi d'email avec EmailJS
+                const templateParams = {
+                    from_name: name,
+                    reply_to: email,
+                    subject: subject,
+                    message: message
+                };
+
+                // Désactiver le bouton pendant l'envoi
+                const submitButton = document.getElementById('submitButton');
+                submitButton.disabled = true;
+                submitButton.innerHTML = '<i class="fas fa-circle-notch fa-spin"></i> ' +
+                    (currentLanguage === 'fr' ? 'Envoi...' : 'Sending...');
+
+                // Success message (démonstration)
+                statusElement.textContent = currentLanguage === 'fr' ? 'Message envoyé avec succès!' : 'Message sent successfully!';
+                statusElement.style.color = 'var(--accent-color)';
+                this.reset();
+
+                // Réactiver le bouton après 1.5 secondes
+                setTimeout(() => {
+                    submitButton.disabled = false;
+                    submitButton.innerHTML = '<i class="fas fa-paper-plane mr-2"></i> ' +
+                        (currentLanguage === 'fr' ? 'Envoyer message' : 'Send message');
+
+                    // Effacer le message après quelques secondes
+                    setTimeout(() => {
+                        statusElement.textContent = '';
+                    }, 3000);
+                }, 1500);
+            }
+        });
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function () {
+            initTheme();
+            initLanguage();
+            animateOnScroll();
+            typeAnimation(currentLanguage === 'fr' ? typingTitlesFr : typingTitlesEn);
+        });
+
+        // Initialize scroll animations
+        window.addEventListener('scroll', animateOnScroll);
+        window.addEventListener('load', animateOnScroll);
+    </script>
+</body>
+
+</html>
